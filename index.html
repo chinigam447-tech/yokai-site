@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yokai</title>
+
+  <style>
+    /* ===== ESTILO GERAL ===== */
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url("fundo.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1; /* garante que o conteúdo fique acima das caveiras */
+    }
+
+    /* ===== PERFIL ===== */
+    .perfil {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .perfil-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(45deg, red, blue, lime, magenta, cyan, red);
+      background-size: 400% 400%;
+      animation: rgb 5s linear infinite;
+      display: inline-block;
+    }
+
+    .perfil-img img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .perfil h1 {
+      color: #00ffff;
+      font-size: 40px;
+      text-shadow: 0 0 10px #00ffff;
+      margin: 10px 0 5px;
+    }
+
+    @keyframes rgb {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    /* ===== VÍDEOS ===== */
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .videos iframe {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      border: none;
+    }
+
+    /* ===== GALERIA ===== */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px cyan;
+    }
+
+    /* ===== CAVEIRAS ROXAS ===== */
+    #skulls {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .skull {
+      position: absolute;
+      font-size: 24px;
+      color: #b000ff;
+      opacity: 0.3;
+      animation: float 15s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    /* ===== RODAPÉ ===== */
+    footer {
+      text-align: center;
+      margin: 40px 0 10px;
+      opacity: 0.7;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- CAVEIRAS -->
+  <div id="skulls"></div>
+
+  <div class="container">
+
+    <!-- PERFIL -->
+    <div class="perfil">
+      <div class="perfil-img">
+        <img src="perfil.jpg" alt="Foto de perfil">
+      </div>
+      <h1>silver</h1>
+      <p>Gamer | Criador | Desenvolvedor iniciante</p>
+    </div>
+
+    <!-- SOBRE -->
+    <div class="card">
+      <h2>👤 Sobre mim</h2>
+      <p>
+        Olá! Eu sou o Silver, gosto de jogos como Roblox, Peroxide e tecnologia.
+        Estou aprendendo programação e criando meus próprios projetos.
+      </p>
+    </div>
+
+    <!-- VÍDEOS -->
+    <div class="card">
+      <h2>🎥 Meus vídeos</h2>
+      <div class="videos">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- GALERIA -->
+    <div class="card">
+      <h2>🖼️ Minha Galeria</h2>
+      <div class="galeria" id="galeria"></div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+      © 2026 - Site criado por Silver Serafy
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ==== Galeria automática ====
+    const galeria = document.getElementById("galeria");
+
+    for (let i = 1; i <= 100; i++) {
+      const img = document.createElement("img");
+      img.src = `galeria/img${i}.jpg`;
+      img.onerror = () => img.remove(); // remove se não existir
+      galeria.appendChild(img);
+    }
+
+    // ==== Caveiras roxas animadas ====
+    const skulls = document.getElementById("skulls");
+    for (let i = 0; i < 40; i++) {
+      const skull = document.createElement("div");
+      skull.classList.add("skull");
+      skull.innerText = "💀";
+
+      skull.style.left = Math.random() * 100 + "vw";
+      skull.style.fontSize = (16 + Math.random() * 30) + "px";
+      skull.style.animationDuration = (10 + Math.random() * 20) + "s";
+      skull.style.opacity = Math.random() * 0.4;
+
+      skulls.appendChild(skull);
+    }
+  </script>
+
+</body>
+</html
